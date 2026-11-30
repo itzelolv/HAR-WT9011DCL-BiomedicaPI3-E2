@@ -13,14 +13,18 @@ HAR-WT9011DCL-Biomedica/
 │   └── screenshots/                 # Capturas de pantalla de la GUI (Modos A, B y C).
 │
 ├── data/
-│   ├── raw/                         # Grabaciones experimentales para entrenamiento.
-│   ├── live_records/                # Nuevos datos adquiridos en vivo desde la GUI.
+│   ├── raw/                         # Grabaciones experimentales por sujeto y repetición (.csv).
+│   ├── real_time_data/              # Nuevos datos adquiridos en vivo desde la GUI.
 │   └── test_samples/                # Muestras para validación rápida (.csv).
 │
 ├── models/
-│   └── har_pipeline.joblib          # Modelo entrenado, escalador y características.
+│   └── har_pipeline.joblib          # Modelo entrenado, escalador y características seleccionadas.
 │
-├── results/ ...
+├── results/
+│   ├── figuras_articulo/            # Matrices de confusión, diagramas de caja y curvas ROC/PR.
+│   ├── metricas_loso.csv            # Desempeño global por modelo y conjunto de características.
+│   ├── metricas_por_clase.csv       # Precisión, recall y F1 por actividad.
+│   └── ranking_seleccion_caracteristicas.csv # Ranking ANOVA F-score e importancia de Random Forest.
 │
 ├── src/
 │   ├── config.py                    # Configuración centralizada del proyecto.
@@ -28,8 +32,11 @@ HAR-WT9011DCL-Biomedica/
 │   ├── sensor_ble.py                # Trabajadores BLE con PyQt6.
 │   ├── processing.py                # Preprocesamiento y extracción de características.
 │   ├── train_evaluate.py            # Entrenamiento, evaluación e inferencia de modelos.
-│   └── main_gui.py                  # Interfaz gráfica de usuario (GUI).
+│   ├── generar_curvas.py            # Generación de curvas ROC y Precision-Recall por modelo.
+│   └── gui.py                  # Interfaz gráfica de usuario (GUI) desarrollada para el examen.
 │
+├── .gitignore                       # Archivos ignorados por Git.
+├── README.md                        # Documentación del proyecto.
 └── requirements.txt                 # Dependencias de Python.
 ```
 
@@ -392,7 +399,7 @@ Los Modos B y C requieren el sensor encendido y Bluetooth activo (Paso 3). Si el
    - `Etiqueta Real`: solo si el archivo incluye la columna `movimiento`.
 4. Sobre la tabla se muestra el nombre del archivo y el total de ventanas. Si el archivo tiene etiquetas reales, también se reportan la **exactitud** y el **F1-score** macro.
 
-![Modo A](docs/img/modo_a.png)
+![Modo A](assets/screenshots/modo_a.png)
 
 #### Modo B: adquisición en vivo
 
@@ -404,7 +411,7 @@ Los Modos B y C requieren el sensor encendido y Bluetooth activo (Paso 3). Si el
    - guarda los datos crudos en `data/real_time_data/S_LIVE_<marca_de_tiempo>.csv`;
    - cambia automáticamente al Modo A y procesa el bloque con el mismo pipeline.
 
-![Modo B](docs/img/modo_b.png)
+![Modo B](assets/screenshots/modo_b.png)
 
 #### Modo C: procesamiento en tiempo real
 
@@ -416,5 +423,5 @@ Los Modos B y C requieren el sensor encendido y Bluetooth activo (Paso 3). Si el
 4. La primera predicción aparece tras acumular 150 muestras (≈ 3 s). Después se actualiza aproximadamente cada segundo, usando ventanas deslizantes de 2 s con el modelo entrenado.
 5. Para finalizar, regresa a la pestaña **Modo B** y presiona **Detener y procesar**. Esto detiene el sensor, guarda la sesión en `data/real_time_data/` y procesa lo adquirido en el Modo A.
 
-![Modo C](docs/img/modo_c.png)
+![Modo C](assets/screenshots/modo_c.png)
 
