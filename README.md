@@ -399,7 +399,7 @@ Los Modos B y C requieren el sensor encendido y Bluetooth activo (Paso 3). Si el
    - `Etiqueta Real`: solo si el archivo incluye la columna `movimiento`.
 4. Sobre la tabla se muestra el nombre del archivo y el total de ventanas. Si el archivo tiene etiquetas reales, también se reportan la **exactitud** y el **F1-score** macro.
 
-![Modo A](assets/screenshots/modo_a.png)
+![Modo A](assets/screenshots/modo_a.jpg)
 
 #### Modo B: adquisición en vivo
 
@@ -411,7 +411,7 @@ Los Modos B y C requieren el sensor encendido y Bluetooth activo (Paso 3). Si el
    - guarda los datos crudos en `data/real_time_data/S_LIVE_<marca_de_tiempo>.csv`;
    - cambia automáticamente al Modo A y procesa el bloque con el mismo pipeline.
 
-![Modo B](assets/screenshots/modo_b.png)
+![Modo B](assets/screenshots/modo_b.jpg)
 
 #### Modo C: procesamiento en tiempo real
 
@@ -423,5 +423,5 @@ Los Modos B y C requieren el sensor encendido y Bluetooth activo (Paso 3). Si el
 4. La primera predicción aparece tras acumular 150 muestras (≈ 3 s). Después se actualiza aproximadamente cada segundo, usando ventanas deslizantes de 2 s con el modelo entrenado.
 5. Para finalizar, regresa a la pestaña **Modo B** y presiona **Detener y procesar**. Esto detiene el sensor, guarda la sesión en `data/real_time_data/` y procesa lo adquirido en el Modo A.
 
-![Modo C](assets/screenshots/modo_c.png)
+![Modo C](assets/screenshots/modo_c.jpg)
 
