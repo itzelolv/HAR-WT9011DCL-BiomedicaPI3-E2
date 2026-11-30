@@ -151,13 +151,13 @@ Un entorno virtual permite mantener aisladas las dependencias del proyecto, evit
 2. Clona el repositorio desde GitHub. Verifica que la URL corresponda al repositorio de tu equipo:
 
    ```bash
-   git clone https://github.com/ariadnaguzman-commits/HAR-WT9011DCL-Biomedica.git
+   git clone https://github.com/itzelolv/HAR-WT9011DCL-BiomedicaPI3-E2.git
    ```
 
 3. Accede al directorio del proyecto:
 
    ```bash
-   cd HAR-WT9011DCL-Biomedica
+   cd HAR-WT9011DCL-BiomedicaPI3-E2
    ```
 
 4. Crea el entorno virtual:
